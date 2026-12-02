@@ -143,7 +143,6 @@ function admin_header_revisions_styles() {
 		}
 	</style>
 	<?php
-
 }
 add_action( 'admin_head', __NAMESPACE__ . '\admin_header_revisions_styles' );
 

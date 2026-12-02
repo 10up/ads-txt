@@ -24,7 +24,7 @@ Yes! However, if you are using a subfolder installation it will only work for th
 
 ## Requirements
 
-* Requires PHP 7.4+.
+* Requires PHP 8.2+.
 * Requires WordPress 6.9+.
 * Ad blockers may break syntax highlighting and pre-save error checking on the edit screen. See [#20](https://github.com/10up/ads-txt/issues/20).
 * Rewrites need to be enabled. Without rewrites, WordPress cannot know to supply `/ads.txt` when requested.

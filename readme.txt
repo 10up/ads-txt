@@ -2,6 +2,7 @@
 Contributors:      10up, helen, adamsilverstein, jakemgold, peterwilsoncc, jeffpaul
 Tags:              ads.txt, app-ads.txt, ads, ad manager, advertising
 Tested up to:      7.1
+Requires PHP:      8.2
 Stable tag:        1.4.6
 License:           GPL-2.0-or-later
 License URI:       https://spdx.org/licenses/GPL-2.0-or-later.html
@@ -10,7 +11,7 @@ Create, manage, and validate your ads.txt and app-ads.txt from within WordPress,
 
 == Description ==
 
-Create, manage, and validate your ads.txt and app-ads.txt from within WordPress, like any other content asset. Requires PHP 7.4+.
+Create, manage, and validate your ads.txt and app-ads.txt from within WordPress, like any other content asset. Requires PHP 8.2+.
 
 === What is ads.txt? ===
 
@@ -20,7 +21,7 @@ Use `ads.txt` for website advertising inventory and `app-ads.txt` for advertisin
 
 === Technical Notes ===
 
-* Requires PHP 7.4+.
+* Requires PHP 8.2+.
 * Ad blockers may break syntax highlighting and pre-save error checking on the edit screen.
 * Rewrites need to be enabled. Without rewrites, WordPress cannot know to supply `/ads.txt` when requested.
 * Your site URL must not contain a path (e.g. `https://example.com/site/` or path-based multisite installs). While the plugin will appear to function in the admin, it will not display the contents at `https://example.com/site/ads.txt`. This is because the plugin follows the IAB spec, which requires that the ads.txt file be located at the root of a domain or subdomain.
