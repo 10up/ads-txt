@@ -1,7 +1,7 @@
 === Ads.txt Manager ===
 Contributors:      10up, helen, adamsilverstein, jakemgold, peterwilsoncc, jeffpaul
 Tags:              ads.txt, app-ads.txt, ads, ad manager, advertising
-Tested up to:      7.0
+Tested up to:      7.1
 Stable tag:        1.4.6
 License:           GPL-2.0-or-later
 License URI:       https://spdx.org/licenses/GPL-2.0-or-later.html
@@ -15,6 +15,8 @@ Create, manage, and validate your ads.txt and app-ads.txt from within WordPress,
 === What is ads.txt? ===
 
 Ads.txt is an initiative by the Interactive Advertising Bureau to enable publishers to take control over who can sell their ad inventory. Through our work at 10up with various publishers, we've created a way to manage and validate your ads.txt file from within WordPress, eliminating the need to upload a file. The validation baked into the plugin helps avoid malformed records, which can cause issues that end up cached for up to 24 hours and can lead to a drop in ad revenue.
+
+Use `ads.txt` for website advertising inventory and `app-ads.txt` for advertising inventory within mobile or connected TV apps.
 
 === Technical Notes ===
 
@@ -33,6 +35,10 @@ Yes! However, if you are using a subfolder installation it will only work for th
 
 == Frequently Asked Questions ==
 
+= What is the difference between ads.txt and app-ads.txt? =
+
+`ads.txt` is used to authorize companies that sell advertising on your website. `app-ads.txt` serves the same purpose for advertising shown inside mobile apps, connected TV apps, and other app-based platforms. If you only monetize your WordPress website, you generally only need `ads.txt`. You need `app-ads.txt` only if you also publish and monetize an app.
+
 = Where do I report security bugs found in this plugin? =
 
 Please report security bugs found in the source code of the Ads.txt Manager plugin through the [Patchstack Vulnerability Disclosure  Program](https://patchstack.com/database/vdp/6f8c7990-9291-4a21-a0f1-289c90187b84).  The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
@@ -46,7 +52,7 @@ Please report security bugs found in the source code of the Ads.txt Manager plug
 == Installation ==
 1. Install the plugin via the plugin installer, either by searching for it or uploading a .zip file.
 2. Activate the plugin.
-3. Head to Settings → Ads.txt or App-ads.txt and add the records you need.
+3. Head to Settings → Ads.txt or App-ads.txt and add the records you need. You can also access either settings screen directly from the Installed Plugins screen using the corresponding Ads.txt Settings or App-ads.txt Settings link beneath Ads.txt Manager.
 4. Check it out at yoursite.com/ads.txt or yoursite.com/app-ads.txt!
 
 Note: If you already have an existing ads.txt or app-ads.txt file in the web root, the plugin will not read in the contents of the respective files, and changes you make in WordPress admin will not overwrite contents of the physical files.
