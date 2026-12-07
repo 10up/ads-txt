@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Ads.txt Manager
  * Plugin URI:        https://github.com/10up/ads-txt
- * Description:       Create, manage, and validate your Ads.txt from within WordPress, just like any other content asset. Requires PHP 8.2+ and WordPress 5.7+.
+ * Description:       Create, manage, and validate your Ads.txt from within WordPress, just like any other content asset. Requires PHP 8.2+ and WordPress 6.9+.
  * Version:           1.4.6
  * Requires at least: 6.9
  * Requires PHP:      8.2
