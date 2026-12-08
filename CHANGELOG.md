@@ -5,14 +5,14 @@ All notable changes to this project will be documented in this file, per [the Ke
 ## [Unreleased] - TBD
 
 ## [1.4.7] - 2026-12-08
-**Note that this release bumps the WordPress minimum version from 6.6 to 6.9.**
+**Note that this release bumps the WordPress minimum version from 6.6 to 7.0.**
 
 ### Added
 - Ads.txt and App-ads.txt settings action links on the Installed Plugins screen ([#237](https://github.com/10up/ads-txt/pull/237)).
 
 ### Changed
 - Bump WordPress tested-up-to version 7.2 ([#205](https://github.com/10up/ads-txt/pull/205), [#217](https://github.com/10up/ads-txt/pull/217), [#226](https://github.com/10up/ads-txt/pull/226), [#249](https://github.com/10up/ads-txt/pull/249)).
-- Bump WordPress minimum supported version to 6.9 ([#228](https://github.com/10up/ads-txt/pull/228)).
+- Bump WordPress minimum supported version to 7.0 ([#228](https://github.com/10up/ads-txt/pull/228)).
 
 ### Developer
 - Fix issue with attaching release assets during release deploy action ([#201](https://github.com/10up/ads-txt/pull/201)).

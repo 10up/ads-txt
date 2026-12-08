@@ -132,4 +132,4 @@ Further changelog entries can be found in the [CHANGELOG.md](https://github.com/
 == Upgrade Notice ==
 
 = 1.4.7 =
-This release bumps the WordPress minimum version from 6.6 to 6.9.
+This release bumps the WordPress minimum version from 6.6 to 7.0.
