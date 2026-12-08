@@ -67,7 +67,7 @@ You will need to rename or remove the existing (app-)ads.txt file (keeping a cop
 
 **Changed**
 - Bump WordPress tested-up-to version 7.2 ([#205](https://github.com/10up/ads-txt/pull/205), [#217](https://github.com/10up/ads-txt/pull/217), [#226](https://github.com/10up/ads-txt/pull/226), [#249](https://github.com/10up/ads-txt/pull/249)).
-- Bump WordPress minimum supported version to 6.9 ([#228](https://github.com/10up/ads-txt/pull/228)).
+- Bump WordPress minimum supported version to 7.0 ([#228](https://github.com/10up/ads-txt/pull/228)).
 
 = 1.4.6 - 2025-07-14 =
 * **Changed:** Replace `dirname( __FILE__ )` calls with `__DIR__` magic constant (props [@Soean](https://github.com/Soean), [@peterwilsoncc](https://github.com/peterwilsoncc) via [#187](https://github.com/10up/ads-txt/pull/187)).
