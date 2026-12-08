@@ -1,8 +1,8 @@
 === Ads.txt Manager ===
 Contributors:      10up, helen, adamsilverstein, jakemgold, peterwilsoncc, jeffpaul
 Tags:              ads.txt, app-ads.txt, ads, ad manager, advertising
-Tested up to:      7.1
-Stable tag:        1.4.6
+Tested up to:      7.2
+Stable tag:        1.4.7
 License:           GPL-2.0-or-later
 License URI:       https://spdx.org/licenses/GPL-2.0-or-later.html
 
@@ -52,7 +52,7 @@ Please report security bugs found in the source code of the Ads.txt Manager plug
 == Installation ==
 1. Install the plugin via the plugin installer, either by searching for it or uploading a .zip file.
 2. Activate the plugin.
-3. Head to Settings → Ads.txt or App-ads.txt and add the records you need.
+3. Head to Settings → Ads.txt or App-ads.txt and add the records you need. You can also access either settings screen directly from the Installed Plugins screen using the corresponding Ads.txt Settings or App-ads.txt Settings link beneath Ads.txt Manager.
 4. Check it out at yoursite.com/ads.txt or yoursite.com/app-ads.txt!
 
 Note: If you already have an existing ads.txt or app-ads.txt file in the web root, the plugin will not read in the contents of the respective files, and changes you make in WordPress admin will not overwrite contents of the physical files.
@@ -60,6 +60,19 @@ Note: If you already have an existing ads.txt or app-ads.txt file in the web roo
 You will need to rename or remove the existing (app-)ads.txt file (keeping a copy of the records it contains to put into the new settings screen) before you will be able to see any changes you make to (app-)ads.txt inside the WordPress admin.
 
 == Changelog ==
+
+= 1.4.7 - 2026-12-08 =
+**Added**
+- Ads.txt and App-ads.txt settings action links on the Installed Plugins screen ([#237](https://github.com/10up/ads-txt/pull/237)).
+
+**Changed**
+- Bump WordPress tested-up-to version 7.2 ([#205](https://github.com/10up/ads-txt/pull/205), [#217](https://github.com/10up/ads-txt/pull/217), [#226](https://github.com/10up/ads-txt/pull/226), [#249](https://github.com/10up/ads-txt/pull/249)).
+- Bump WordPress minimum supported version to 7.0 ([#228](https://github.com/10up/ads-txt/pull/228)).
+
+**Security**
+- Resolve GHSA-v9fp-hpq9-cp8q ([GHSA-v9fp-hpq9-cp8q](https://github.com/10up/ads-txt/security/advisories/GHSA-v9fp-hpq9-cp8q)).
+- Resolve GHSA-pr4r-qrgx-rpmw ([GHSA-pr4r-qrgx-rpmw](https://github.com/10up/ads-txt/security/advisories/GHSA-pr4r-qrgx-rpmw)).
+- Resolve GHSA-c77g-wpjm-4qw8 ([GHSA-c77g-wpjm-4qw8](https://github.com/10up/ads-txt/security/advisories/GHSA-c77g-wpjm-4qw8)).
 
 = 1.4.6 - 2025-07-14 =
 * **Changed:** Replace `dirname( __FILE__ )` calls with `__DIR__` magic constant (props [@Soean](https://github.com/Soean), [@peterwilsoncc](https://github.com/peterwilsoncc) via [#187](https://github.com/10up/ads-txt/pull/187)).
@@ -119,12 +132,9 @@ You will need to rename or remove the existing (app-)ads.txt file (keeping a cop
 * **Fixed:** Allow admins to access revisions (props [@PypWalters](https://github.com/PypWalters), [@dinhtungdu](https://github.com/dinhtungdu))
 * **Fixed:** Coding standards violations (props [@peterwilsoncc](http://github.com/peterwilsoncc))
 
-= 1.3.0 - 2020-05-01 =
-* **Added:** Support for app-ads.txt filetype (props [@helen](https://profiles.wordpress.org/helen/), [@westi](https://profiles.wordpress.org/westi/), [@p0mmy](https://github.com/p0mmy))
-* **Removed:** Stop attempting to show an error notice about an existing `ads.txt` file due to too many false positives. We will bring this back later in a better way.
-* **Changed:** Bump WordPress version support to 5.4 (props [@tmoorewp](https://profiles.wordpress.org/tmoorewp/), [@jeffpaul](https://profiles.wordpress.org/jeffpaul/))
-* **Changed:** Switched to using GitHub Actions instead of Travis for Continuous Integration (props [@helen](https://profiles.wordpress.org/helen/))
-* **Changed:** Updated plugin screenshots and FAQs (props [@jeffpaul](https://profiles.wordpress.org/jeffpaul/), [@helen](https://profiles.wordpress.org/helen/))
-* **Fixed:** Update capability check when saving ads.txt (props [@eclev91](https://profiles.wordpress.org/eclev91/))
-
 Further changelog entries can be found in the [CHANGELOG.md](https://github.com/10up/ads-txt/blob/trunk/CHANGELOG.md) file.
+
+== Upgrade Notice ==
+
+= 1.4.7 =
+This release bumps the WordPress minimum version from 6.6 to 7.0.
