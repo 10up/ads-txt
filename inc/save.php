@@ -21,8 +21,16 @@ function save() {
 	$_post      = stripslashes_deep( $_POST );
 	$doing_ajax = defined( 'DOING_AJAX' ) && DOING_AJAX;
 
-	$post_id = (int) $_post['post_id'];
-	$ays     = isset( $_post['adstxt_ays'] ) ? $_post['adstxt_ays'] : null;
+	$type   = ( isset( $_post['adstxt_type'] ) && 'app-adstxt' === $_post['adstxt_type'] ) ? 'app-adstxt' : 'adstxt';
+	$option = 'app-adstxt' === $type ? APP_ADS_TXT_MANAGER_POST_OPTION : ADS_TXT_MANAGER_POST_OPTION;
+
+	// Only ever write to the post the plugin manages, never an ID from the request.
+	$post_id = (int) get_option( $option );
+	if ( $post_id && get_post_type( $post_id ) !== $type ) {
+		wp_die( esc_html__( 'Invalid ads.txt post.', 'ads-txt' ), 403 );
+	}
+
+	$ays = isset( $_post['adstxt_ays'] ) ? $_post['adstxt_ays'] : null;
 
 	// Different browsers use different line endings.
 	$lines                        = preg_split( '/\r\n|\r|\n/', $_post['adstxt'] );
@@ -80,7 +88,7 @@ function save() {
 		),
 	);
 
-	if ( 'app-adstxt' === $_post['adstxt_type'] ) {
+	if ( 'app-adstxt' === $type ) {
 		$postarr['post_title'] = 'App-ads.txt';
 		$postarr['post_type']  = 'app-adstxt';
 	}
