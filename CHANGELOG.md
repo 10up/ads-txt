@@ -14,6 +14,11 @@ All notable changes to this project will be documented in this file, per [the Ke
 - Bump WordPress tested-up-to version 7.2 ([#205](https://github.com/10up/ads-txt/pull/205), [#217](https://github.com/10up/ads-txt/pull/217), [#226](https://github.com/10up/ads-txt/pull/226), [#249](https://github.com/10up/ads-txt/pull/249)).
 - Bump WordPress minimum supported version to 7.0 ([#228](https://github.com/10up/ads-txt/pull/228)).
 
+### Security
+- Resolve GHSA-v9fp-hpq9-cp8q ([GHSA-v9fp-hpq9-cp8q](https://github.com/10up/ads-txt/security/advisories/GHSA-v9fp-hpq9-cp8q)).
+- Resolve GHSA-pr4r-qrgx-rpmw ([GHSA-pr4r-qrgx-rpmw](https://github.com/10up/ads-txt/security/advisories/GHSA-pr4r-qrgx-rpmw)).
+- Resolve GHSA-c77g-wpjm-4qw8 ([GHSA-c77g-wpjm-4qw8](https://github.com/10up/ads-txt/security/advisories/GHSA-c77g-wpjm-4qw8)).
+
 ### Developer
 - Fix issue with attaching release assets during release deploy action ([#201](https://github.com/10up/ads-txt/pull/201)).
 - Update dependencies via npm audit fix ([#207](https://github.com/10up/ads-txt/pull/207)).

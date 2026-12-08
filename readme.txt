@@ -69,6 +69,11 @@ You will need to rename or remove the existing (app-)ads.txt file (keeping a cop
 - Bump WordPress tested-up-to version 7.2 ([#205](https://github.com/10up/ads-txt/pull/205), [#217](https://github.com/10up/ads-txt/pull/217), [#226](https://github.com/10up/ads-txt/pull/226), [#249](https://github.com/10up/ads-txt/pull/249)).
 - Bump WordPress minimum supported version to 7.0 ([#228](https://github.com/10up/ads-txt/pull/228)).
 
+**Security**
+- Resolve GHSA-v9fp-hpq9-cp8q ([GHSA-v9fp-hpq9-cp8q](https://github.com/10up/ads-txt/security/advisories/GHSA-v9fp-hpq9-cp8q)).
+- Resolve GHSA-pr4r-qrgx-rpmw ([GHSA-pr4r-qrgx-rpmw](https://github.com/10up/ads-txt/security/advisories/GHSA-pr4r-qrgx-rpmw)).
+- Resolve GHSA-c77g-wpjm-4qw8 ([GHSA-c77g-wpjm-4qw8](https://github.com/10up/ads-txt/security/advisories/GHSA-c77g-wpjm-4qw8)).
+
 = 1.4.6 - 2025-07-14 =
 * **Changed:** Replace `dirname( __FILE__ )` calls with `__DIR__` magic constant (props [@Soean](https://github.com/Soean), [@peterwilsoncc](https://github.com/peterwilsoncc) via [#187](https://github.com/10up/ads-txt/pull/187)).
 * **Changed:** Bump WordPress "tested up to" version 6.8 (props [@jeffpaul](https://github.com/jeffpaul), [@godleman](https://github.com/godleman) via [#183](https://github.com/10up/ads-txt/pull/183), [#184](https://github.com/10up/ads-txt/pull/184), [#194](https://github.com/10up/ads-txt/pull/194), [#195](https://github.com/10up/ads-txt/pull/195)).
