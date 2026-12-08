@@ -61,6 +61,14 @@ You will need to rename or remove the existing (app-)ads.txt file (keeping a cop
 
 == Changelog ==
 
+= 1.4.7 - 2026-12-08 =
+**Added**
+- Ads.txt and App-ads.txt settings action links on the Installed Plugins screen ([#237](https://github.com/10up/ads-txt/pull/237)).
+
+**Changed**
+- Bump WordPress tested-up-to version 7.2 ([#205](https://github.com/10up/ads-txt/pull/205), [#217](https://github.com/10up/ads-txt/pull/217), [#226](https://github.com/10up/ads-txt/pull/226), [#249](https://github.com/10up/ads-txt/pull/249)).
+- Bump WordPress minimum supported version to 6.9 ([#228](https://github.com/10up/ads-txt/pull/228)).
+
 = 1.4.6 - 2025-07-14 =
 * **Changed:** Replace `dirname( __FILE__ )` calls with `__DIR__` magic constant (props [@Soean](https://github.com/Soean), [@peterwilsoncc](https://github.com/peterwilsoncc) via [#187](https://github.com/10up/ads-txt/pull/187)).
 * **Changed:** Bump WordPress "tested up to" version 6.8 (props [@jeffpaul](https://github.com/jeffpaul), [@godleman](https://github.com/godleman) via [#183](https://github.com/10up/ads-txt/pull/183), [#184](https://github.com/10up/ads-txt/pull/184), [#194](https://github.com/10up/ads-txt/pull/194), [#195](https://github.com/10up/ads-txt/pull/195)).
@@ -119,12 +127,9 @@ You will need to rename or remove the existing (app-)ads.txt file (keeping a cop
 * **Fixed:** Allow admins to access revisions (props [@PypWalters](https://github.com/PypWalters), [@dinhtungdu](https://github.com/dinhtungdu))
 * **Fixed:** Coding standards violations (props [@peterwilsoncc](http://github.com/peterwilsoncc))
 
-= 1.3.0 - 2020-05-01 =
-* **Added:** Support for app-ads.txt filetype (props [@helen](https://profiles.wordpress.org/helen/), [@westi](https://profiles.wordpress.org/westi/), [@p0mmy](https://github.com/p0mmy))
-* **Removed:** Stop attempting to show an error notice about an existing `ads.txt` file due to too many false positives. We will bring this back later in a better way.
-* **Changed:** Bump WordPress version support to 5.4 (props [@tmoorewp](https://profiles.wordpress.org/tmoorewp/), [@jeffpaul](https://profiles.wordpress.org/jeffpaul/))
-* **Changed:** Switched to using GitHub Actions instead of Travis for Continuous Integration (props [@helen](https://profiles.wordpress.org/helen/))
-* **Changed:** Updated plugin screenshots and FAQs (props [@jeffpaul](https://profiles.wordpress.org/jeffpaul/), [@helen](https://profiles.wordpress.org/helen/))
-* **Fixed:** Update capability check when saving ads.txt (props [@eclev91](https://profiles.wordpress.org/eclev91/))
-
 Further changelog entries can be found in the [CHANGELOG.md](https://github.com/10up/ads-txt/blob/trunk/CHANGELOG.md) file.
+
+== Upgrade Notice ==
+
+= 1.4.7 =
+This release bumps the WordPress minimum version from 6.6 to 6.9.

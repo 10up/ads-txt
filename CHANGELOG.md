@@ -4,6 +4,48 @@ All notable changes to this project will be documented in this file, per [the Ke
 
 ## [Unreleased] - TBD
 
+## [1.4.7] - 2026-12-08
+**Note that this release bumps the WordPress minimum version from 6.6 to 6.9.**
+
+### Added
+- Ads.txt and App-ads.txt settings action links on the Installed Plugins screen ([#237](https://github.com/10up/ads-txt/pull/237)).
+
+### Changed
+- Bump WordPress tested-up-to version 7.2 ([#205](https://github.com/10up/ads-txt/pull/205), [#217](https://github.com/10up/ads-txt/pull/217), [#226](https://github.com/10up/ads-txt/pull/226), [#249](https://github.com/10up/ads-txt/pull/249)).
+- Bump WordPress minimum supported version to 6.9 ([#228](https://github.com/10up/ads-txt/pull/228)).
+
+### Developer
+- Fix issue with attaching release assets during release deploy action ([#201](https://github.com/10up/ads-txt/pull/201)).
+- Update dependencies via npm audit fix ([#207](https://github.com/10up/ads-txt/pull/207)).
+- Add Patchstack security-reporting FAQ ([#208](https://github.com/10up/ads-txt/pull/208)).
+- Replace `substr` and `strpos` with `str_starts_with` for better readability ([#216](https://github.com/10up/ads-txt/pull/216)).
+- Added FAQ and plugin main description details on ads.txt vs. app-ads.txt ([#229](https://github.com/10up/ads-txt/pull/229)).
+- Change trigger from push tags to release events ([#241](https://github.com/10up/ads-txt/pull/241)).
+- Migrate E2E tests to Playwright and PHP tests to the WordPress core test suite, and expand test coverage ([#245](https://github.com/10up/ads-txt/pull/245)).
+- Bump `adm-zip` from 0.5.17 to 0.6.1 ([#232](https://github.com/10up/ads-txt/pull/232)).
+- Bump `brace-expansion` from 2.0.2 to 2.1.7 and from 1.1.12 to 1.1.21 ([#232](https://github.com/10up/ads-txt/pull/232)).
+- Bump `cross-spawn` from 7.0.6 to 7.1.2 ([#247](https://github.com/10up/ads-txt/pull/247)).
+- Bump `@cypress/request` from 3.0.1 to 3.0.8 ([#200](https://github.com/10up/ads-txt/pull/200)).
+- Bump `fast-uri` from 3.1.2 to 3.1.9 ([#232](https://github.com/10up/ads-txt/pull/232), [#239](https://github.com/10up/ads-txt/pull/239)).
+- Bump `fast-xml-parser` from 5.9.3 to 5.12.0 ([#223](https://github.com/10up/ads-txt/pull/223), [#243](https://github.com/10up/ads-txt/pull/243)).
+- Bump `form-data` from 2.3.3 to 4.0.6 ([#200](https://github.com/10up/ads-txt/pull/200), [#222](https://github.com/10up/ads-txt/pull/222)).
+- Bump `http-cache-semantics` from 4.2.0 to 4.3.0 ([#235](https://github.com/10up/ads-txt/pull/235)).
+- Bump `isomorphic-git` from 1.37.6 to 1.44.19 ([#251](https://github.com/10up/ads-txt/pull/251)).
+- Bump `js-yaml` from 3.14.1 to 3.15.2 and from 4.1.0 to 4.1.1 ([#206](https://github.com/10up/ads-txt/pull/206), [#232](https://github.com/10up/ads-txt/pull/232)).
+- Bump `lodash` from 4.17.21 to 4.18.1 ([#209](https://github.com/10up/ads-txt/pull/209), [#218](https://github.com/10up/ads-txt/pull/218)).
+- Bump `minimatch` from 9.0.5 to 9.0.9, from 5.1.6 to 5.1.9, and from 3.1.2 to 3.1.5 ([#212](https://github.com/10up/ads-txt/pull/212)).
+- Bump `qs` from 6.14.0 to 6.15.2 ([#206](https://github.com/10up/ads-txt/pull/206), [#211](https://github.com/10up/ads-txt/pull/211), [#222](https://github.com/10up/ads-txt/pull/222)).
+- Bump `phpunit/phpunit` from 9.5.26 to 9.6.33 ([#210](https://github.com/10up/ads-txt/pull/210)).
+- Bump `picomatch` from 2.3.1 to 2.3.2 ([#214](https://github.com/10up/ads-txt/pull/214)).
+- Bump `proxy-addr` from 2.0.7 to 2.0.8 ([#236](https://github.com/10up/ads-txt/pull/236)).
+- Bump `serialize-javascript` from 6.0.2 to 7.1.4 ([#232](https://github.com/10up/ads-txt/pull/232), [#233](https://github.com/10up/ads-txt/pull/233), [#240](https://github.com/10up/ads-txt/pull/240)).
+- Bump `simple-git` from 3.22.0 to 4.0.2 ([#213](https://github.com/10up/ads-txt/pull/213), [#220](https://github.com/10up/ads-txt/pull/220), [#239](https://github.com/10up/ads-txt/pull/239)).
+- Bump `systeminformation` from 5.31.9 to 5.33.19 ([#240](https://github.com/10up/ads-txt/pull/240)).
+- Bump `tmp` from 0.2.1 to 0.2.7 ([#202](https://github.com/10up/ads-txt/pull/202), [#221](https://github.com/10up/ads-txt/pull/221)).
+- Bump `validator` from 13.11.0 to 13.15.20 ([#203](https://github.com/10up/ads-txt/pull/203)).
+- Bump `@wordpress/env` from 9.2.0 to 10.28.0 ([#202](https://github.com/10up/ads-txt/pull/202)).
+- Remove `uuid` ([#232](https://github.com/10up/ads-txt/pull/232)).
+
 ## [1.4.6] - 2025-07-14
 **Note that this release bumps the WordPress minimum version from 6.4 to 6.6.**
 
@@ -163,6 +205,7 @@ All notable changes to this project will be documented in this file, per [the Ke
 - Initial plugin release
 
 [Unreleased]: https://github.com/10up/ads-txt/compare/trunk...develop
+[1.4.7]: https://github.com/10up/ads-txt/compare/1.4.6...1.4.7
 [1.4.6]: https://github.com/10up/ads-txt/compare/1.4.5...1.4.6
 [1.4.5]: https://github.com/10up/ads-txt/compare/1.4.4...1.4.5
 [1.4.4]: https://github.com/10up/ads-txt/compare/1.4.3...1.4.4
