@@ -16,7 +16,6 @@ namespace Adstxt;
  * @return void
  */
 function save() {
-	current_user_can( ADS_TXT_MANAGE_CAPABILITY ) || die;
 	check_admin_referer( 'adstxt_save' );
 	$_post      = stripslashes_deep( $_POST );
 	$doing_ajax = defined( 'DOING_AJAX' ) && DOING_AJAX;
@@ -29,6 +28,8 @@ function save() {
 	if ( $post_id && get_post_type( $post_id ) !== $type ) {
 		wp_die( esc_html__( 'Invalid ads.txt post.', 'ads-txt' ), 403 );
 	}
+
+	current_user_can( 'edit_post', $post_id ) || die;
 
 	$ays = isset( $_post['adstxt_ays'] ) ? $_post['adstxt_ays'] : null;
 
