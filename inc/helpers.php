@@ -24,7 +24,8 @@ function display_ads_txt() {
 		if ( ! empty( $post_id ) ) {
 			$post = get_post( $post_id );
 
-			if ( ! $post instanceof \WP_Post ) {
+			// Only serve the plugin's own post, and only while it is published.
+			if ( ! $post instanceof \WP_Post || 'adstxt' !== $post->post_type || 'publish' !== $post->post_status ) {
 				return;
 			}
 
@@ -51,7 +52,8 @@ function display_ads_txt() {
 		if ( ! empty( $post_id ) ) {
 			$post = get_post( $post_id );
 
-			if ( ! $post instanceof \WP_Post ) {
+			// Only serve the plugin's own post, and only while it is published.
+			if ( ! $post instanceof \WP_Post || 'app-adstxt' !== $post->post_type || 'publish' !== $post->post_status ) {
 				return;
 			}
 
