@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file, per [the Ke
 
 ## [Unreleased] - TBD
 
+### Fixed
+- Stop HTML-encoding characters such as `&` in the served ads.txt and app-ads.txt files ([#224](https://github.com/10up/ads-txt/issues/224)).
+
 ## [1.4.7] - 2026-12-08
 **Note that this release bumps the WordPress minimum version from 6.6 to 7.0.**
 
