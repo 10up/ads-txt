@@ -7,6 +7,10 @@
 
 namespace AdsTxt;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Enqueue any necessary scripts.
  *

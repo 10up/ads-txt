@@ -7,6 +7,10 @@
 
 namespace Adstxt;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Process and save the ads.txt data.
  *

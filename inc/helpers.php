@@ -7,6 +7,10 @@
 
 namespace AdsTxt;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Display the contents of /ads.txt when requested.
  *
