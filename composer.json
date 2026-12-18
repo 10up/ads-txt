@@ -23,8 +23,8 @@
       ],
     "type": "wordpress-plugin",
     "require-dev": {
-        "10up/phpcs-composer": "dev-master",
-        "php": ">=7.4",
+        "10up/phpcs-composer": "^3.0",
+        "php": ">=8.2",
         "phpunit/phpunit": "^9.6",
         "yoast/phpunit-polyfills": "^4.0",
         "wp-phpunit/wp-phpunit": "^7.1"
