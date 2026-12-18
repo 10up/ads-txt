@@ -3,13 +3,15 @@
 	"testsEnvironment": false,
 	"port": 8889,
 	"core": null,
-	"plugins": [ "." ],
+	"plugins": [
+		".",
+		"./tests/e2e-plugins/ads-txt-e2e"
+	],
 	"config": {
 		"FS_METHOD": "direct",
 		"WP_DEBUG": true
 	},
 	"mappings": {
-		"/wp-content/plugins/ads-txt": ".",
-		"/wp-content/mu-plugins": "./tests/e2e/mu-plugins"
+		"/wp-content/plugins/ads-txt": "."
 	}
 }

@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Ads.txt E2E helpers
- * Description: Test fixture for the E2E suite. Loaded only in the wp-env test environment.
+ * Description: Test fixture for the E2E suite. Active only in the wp-env test environment.
  *
  * @package Ads_Txt_Manager
  */
