@@ -17,7 +17,7 @@ function display_ads_txt() {
 	if ( '/ads.txt' === $request || str_starts_with( $request, '/ads.txt?' ) ) {
 		$post_id = get_option( ADS_TXT_MANAGER_POST_OPTION );
 
-		// Set custom header for ads-txt
+		// Set custom header for ads-txt.
 		header( 'X-Ads-Txt-Generator: https://wordpress.org/plugins/ads-txt/' );
 
 		// Will fall through if no option found, likely to a 404.
@@ -45,7 +45,7 @@ function display_ads_txt() {
 	} elseif ( '/app-ads.txt' === $request || str_starts_with( $request, '/app-ads.txt?' ) ) {
 		$post_id = get_option( APP_ADS_TXT_MANAGER_POST_OPTION );
 
-		// Set custom header for ads-txt
+		// Set custom header for ads-txt.
 		header( 'X-Ads-Txt-Generator: https://wordpress.org/plugins/ads-txt/' );
 
 		// Will fall through if no option found, likely to a 404.

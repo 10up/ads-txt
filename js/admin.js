@@ -1,4 +1,4 @@
-( function ( $, _ ) {
+( function ( $ ) {
 	const submit = $( document.getElementById( 'submit' ) ),
 		notificationArea = $(
 			document.getElementById( 'adstxt-notification-area' )
@@ -20,7 +20,7 @@
 			e.preventDefault();
 		}
 
-		const adstxt_type = $( 'input[name=adstxt_type]' ).val();
+		const adstxtType = $( 'input[name=adstxt_type]' ).val();
 		const wpnonce = $( 'input[name=_wpnonce]' ).val();
 
 		$.get( {
@@ -29,9 +29,9 @@
 			data: {
 				action: 'adstxts_check_for_existing_file',
 				adstxt_type:
-					adstxt_type === '' || adstxt_type === undefined
+					adstxtType === '' || adstxtType === undefined
 						? null
-						: adstxt_type,
+						: adstxtType,
 				_wpnonce: wpnonce,
 			},
 			success( response ) {
@@ -54,11 +54,11 @@
 	submit.on( 'click', function ( e ) {
 		e.preventDefault();
 
-		let textarea = $( document.getElementById( 'adstxt_content' ) ),
+		const textarea = $( document.getElementById( 'adstxt_content' ) ),
 			notices = $( '.adstxt-notice' ),
-			submit_wrap = $( 'p.submit' ),
-			saveSuccess = false,
-			spinner = submit_wrap.find( '.spinner' );
+			submitWrap = $( 'p.submit' ),
+			spinner = submitWrap.find( '.spinner' );
+		let saveSuccess = false;
 
 		submit.attr( 'disabled', 'disabled' );
 		spinner.addClass( 'is-active' );
@@ -73,7 +73,7 @@
 		$.ajax( {
 			type: 'POST',
 			dataType: 'json',
-			url: ajaxurl,
+			url: window.ajaxurl,
 			data: $( '.adstxt-settings-form' ).serialize(),
 			success( r ) {
 				const templateData = {};
@@ -88,13 +88,13 @@
 					saveSuccess = true;
 				} else {
 					templateData.errors = {
-						error_message: adstxt.unknown_error,
+						error_message: window.adstxt.unknown_error,
 					};
 				}
 
 				if ( 'undefined' !== typeof r.errors && r.errors.length > 0 ) {
 					templateData.errors = {
-						error_message: adstxt.error_message,
+						error_message: window.adstxt.error_message,
 						errors: r.errors,
 					};
 				}
@@ -111,7 +111,7 @@
 		} );
 	} );
 
-	$( '.wrap' ).on( 'click', '#adstxt-ays-checkbox', function ( e ) {
+	$( '.wrap' ).on( 'click', '#adstxt-ays-checkbox', function () {
 		if ( true === $( this ).prop( 'checked' ) ) {
 			submit.removeAttr( 'disabled' );
 		} else {
@@ -123,4 +123,4 @@
 		$( '.adstxt-ays' ).remove();
 		submit.removeAttr( 'disabled' );
 	} );
-} )( jQuery, _ );
+} )( window.jQuery );

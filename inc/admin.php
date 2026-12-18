@@ -155,7 +155,7 @@ function admin_menu() {
 	add_options_page(
 		esc_html__( 'Ads.txt', 'ads-txt' ),
 		esc_html__( 'Ads.txt', 'ads-txt' ),
-		ADS_TXT_MANAGE_CAPABILITY,
+		ADS_TXT_MANAGE_CAPABILITY, // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- ADS_TXT_MANAGE_CAPABILITY (edit_ads_txt).
 		'adstxt-settings',
 		__NAMESPACE__ . '\adstxt_settings_screen'
 	);
@@ -163,7 +163,7 @@ function admin_menu() {
 	add_options_page(
 		esc_html__( 'App-ads.txt', 'ads-txt' ),
 		esc_html__( 'App-ads.txt', 'ads-txt' ),
-		ADS_TXT_MANAGE_CAPABILITY,
+		ADS_TXT_MANAGE_CAPABILITY, // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- ADS_TXT_MANAGE_CAPABILITY (edit_ads_txt).
 		'app-adstxt-settings',
 		__NAMESPACE__ . '\app_adstxt_settings_screen'
 	);
@@ -179,7 +179,7 @@ add_action( 'admin_menu', __NAMESPACE__ . '\admin_menu' );
 function plugin_action_links( $links ) {
 	$custom_links = array();
 
-	if ( current_user_can( ADS_TXT_MANAGE_CAPABILITY ) ) {
+	if ( current_user_can( ADS_TXT_MANAGE_CAPABILITY ) ) { // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- ADS_TXT_MANAGE_CAPABILITY (edit_ads_txt).
 		$custom_links['ads_txt_settings'] = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( admin_url( 'options-general.php?page=adstxt-settings' ) ),
@@ -546,7 +546,7 @@ function clean_orphaned_posts( $option, $post_type ) {
 		'post_type' => $post_type,
 	);
 
-	$ads_posts = get_posts( $args );
+	$ads_posts = get_posts( $args ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_posts -- VIP caching rule; the cleanup must see every post of the type, unfiltered.
 
 	// Remove the active post ID from the array.
 	$ads_posts = array_filter(
@@ -573,7 +573,7 @@ function clean_orphaned_posts( $option, $post_type ) {
  * @return void
  */
 function adstxts_check_for_existing_file() {
-	current_user_can( ADS_TXT_MANAGE_CAPABILITY ) || die;
+	current_user_can( ADS_TXT_MANAGE_CAPABILITY ) || die; // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- ADS_TXT_MANAGE_CAPABILITY (edit_ads_txt).
 	check_admin_referer( 'adstxt_save' );
 
 	$home_url_parsed = wp_parse_url( home_url() );
@@ -596,7 +596,7 @@ function adstxts_check_for_existing_file() {
 			$file_exist = 'https://wordpress.org/plugins/ads-txt/' !== $generator;
 		}
 
-		// Return the response
+		// Return the response.
 		wp_send_json(
 			array(
 				'success'    => true,
@@ -604,7 +604,7 @@ function adstxts_check_for_existing_file() {
 			)
 		);
 
-		// Make sure to exit
+		// Make sure to exit.
 		wp_die();
 	}
 }
