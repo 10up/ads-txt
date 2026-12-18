@@ -47,3 +47,5 @@ jobs:
         with:
           build-dir: plugin-package/${{ github.event.repository.name }}
           slug: ads-txt
+          # app_ads_txt_content is a public filter, and PHPCS checks prefixes against the plugin's own.
+          ignore-codes: WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
