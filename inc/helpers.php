@@ -7,6 +7,10 @@
 
 namespace AdsTxt;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Display the contents of /ads.txt when requested.
  *
@@ -17,7 +21,7 @@ function display_ads_txt() {
 	if ( '/ads.txt' === $request || str_starts_with( $request, '/ads.txt?' ) ) {
 		$post_id = get_option( ADS_TXT_MANAGER_POST_OPTION );
 
-		// Set custom header for ads-txt
+		// Set custom header for ads-txt.
 		header( 'X-Ads-Txt-Generator: https://wordpress.org/plugins/ads-txt/' );
 
 		// Will fall through if no option found, likely to a 404.
@@ -45,7 +49,7 @@ function display_ads_txt() {
 	} elseif ( '/app-ads.txt' === $request || str_starts_with( $request, '/app-ads.txt?' ) ) {
 		$post_id = get_option( APP_ADS_TXT_MANAGER_POST_OPTION );
 
-		// Set custom header for ads-txt
+		// Set custom header for ads-txt.
 		header( 'X-Ads-Txt-Generator: https://wordpress.org/plugins/ads-txt/' );
 
 		// Will fall through if no option found, likely to a 404.
@@ -114,9 +118,9 @@ register_deactivation_hook( __FILE__, __NAMESPACE__ . '\remove_capabilities' );
 /**
  * Add a query var to detect when ads.txt has been saved.
  *
- * @param array $qvars Array of query vars.
+ * @param string[] $qvars Array of query vars.
  *
- * @return array Array of query vars.
+ * @return string[] Array of query vars.
  */
 function add_query_vars( $qvars ) {
 	$qvars[] = 'ads_txt_saved';

@@ -7,6 +7,10 @@
 
 namespace Adstxt;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Register the `adstxt` custom post type.
  *

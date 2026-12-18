@@ -37,7 +37,9 @@ const attackRecord = 'attacker.example, pub-99999999999, DIRECT';
  * @param page Playwright page on a settings screen.
  * @return Form fields keyed by name.
  */
-async function getFormFields( page: Page ): Promise< Record< string, string > > {
+async function getFormFields(
+	page: Page
+): Promise< Record< string, string > > {
 	return page.evaluate( () =>
 		Object.fromEntries(
 			new FormData(
@@ -130,7 +132,9 @@ test.describe( 'Access control', () => {
 					adstxt: attackRecord,
 				} );
 
-				const served = await ( await page.request.get( file.path ) ).text();
+				const served = await (
+					await page.request.get( file.path )
+				).text();
 				expect( served ).toContain( originalRecord );
 				expect( served ).not.toContain( attackRecord );
 			} );
@@ -145,7 +149,9 @@ test.describe( 'Access control', () => {
 				} );
 
 				expect( status ).toBe( 403 );
-				const served = await ( await page.request.get( file.path ) ).text();
+				const served = await (
+					await page.request.get( file.path )
+				).text();
 				expect( served ).toContain( originalRecord );
 				expect( served ).not.toContain( attackRecord );
 			} );

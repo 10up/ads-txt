@@ -1,8 +1,20 @@
-vendor
-node_modules
-artifacts
+# Dependencies
+/node_modules/
+/vendor/
 
+# Release packages
+/release/
+/ads-txt.zip
+
+# Test output
+/artifacts/
+/tests/_output/*
+!/tests/_output/.gitkeep
+.phpunit.result.cache
+
+# Local overrides
 .wp-env.override.json
 .wp-env.test.override.json
-.phpunit.result.cache
-.github/.DS_Store
+
+# OS files
+.DS_Store

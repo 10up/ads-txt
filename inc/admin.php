@@ -7,6 +7,10 @@
 
 namespace AdsTxt;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Enqueue any necessary scripts.
  *
@@ -102,8 +106,8 @@ add_filter( 'get_edit_post_link', __NAMESPACE__ . '\ads_txt_adjust_revisions_ret
  *
  * @since 1.9.0
  *
- * @param array $revisions_data The bootstrapped data for the revisions screen.
- * @return array Modified bootstrapped data for the revisions screen.
+ * @param array<string, mixed> $revisions_data The bootstrapped data for the revisions screen.
+ * @return array<string, mixed> Modified bootstrapped data for the revisions screen.
  */
 function adstxt_revisions_restore( $revisions_data ) {
 	if ( isset( $_REQUEST['adstxt'] ) ) { // @codingStandardsIgnoreLine Nonce not required.
@@ -121,6 +125,8 @@ add_filter( 'wp_prepare_revision_for_js', __NAMESPACE__ . '\adstxt_revisions_res
 /**
  * Hide the revisions title with CSS, since WordPress always shows the title
  * field even if unchanged, and the title is not relevant for ads.txt.
+ *
+ * @return void
  */
 function admin_header_revisions_styles() {
 	$current_screen = get_current_screen();
@@ -155,7 +161,7 @@ function admin_menu() {
 	add_options_page(
 		esc_html__( 'Ads.txt', 'ads-txt' ),
 		esc_html__( 'Ads.txt', 'ads-txt' ),
-		ADS_TXT_MANAGE_CAPABILITY,
+		ADS_TXT_MANAGE_CAPABILITY, // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- ADS_TXT_MANAGE_CAPABILITY (edit_ads_txt).
 		'adstxt-settings',
 		__NAMESPACE__ . '\adstxt_settings_screen'
 	);
@@ -163,7 +169,7 @@ function admin_menu() {
 	add_options_page(
 		esc_html__( 'App-ads.txt', 'ads-txt' ),
 		esc_html__( 'App-ads.txt', 'ads-txt' ),
-		ADS_TXT_MANAGE_CAPABILITY,
+		ADS_TXT_MANAGE_CAPABILITY, // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- ADS_TXT_MANAGE_CAPABILITY (edit_ads_txt).
 		'app-adstxt-settings',
 		__NAMESPACE__ . '\app_adstxt_settings_screen'
 	);
@@ -173,13 +179,13 @@ add_action( 'admin_menu', __NAMESPACE__ . '\admin_menu' );
 /**
  * Add custom action links to the plugin list entry.
  *
- * @param array $links Existing plugin action links.
- * @return array Modified plugin action links.
+ * @param string[] $links Existing plugin action links.
+ * @return string[] Modified plugin action links.
  */
 function plugin_action_links( $links ) {
 	$custom_links = array();
 
-	if ( current_user_can( ADS_TXT_MANAGE_CAPABILITY ) ) {
+	if ( current_user_can( ADS_TXT_MANAGE_CAPABILITY ) ) { // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- ADS_TXT_MANAGE_CAPABILITY (edit_ads_txt).
 		$custom_links['ads_txt_settings'] = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( admin_url( 'options-general.php?page=adstxt-settings' ) ),
@@ -252,9 +258,9 @@ function app_adstxt_settings_screen() {
 /**
  * Output the settings screen for both files.
  *
- * @param int   $post_id Post ID associated with the file.
- * @param array $strings Translated strings that mention the specific file name.
- * @param array $args    Array of other necessary information to appropriately name items.
+ * @param int                   $post_id Post ID associated with the file.
+ * @param array<string, string> $strings Translated strings that mention the specific file name.
+ * @param array<string, mixed>  $args    Array of other necessary information to appropriately name items.
  *
  * @return void
  */
@@ -278,7 +284,6 @@ function settings_screen( $post_id, $strings, $args ) {
 		$errors           = get_post_meta( $post->ID, 'adstxt_errors', true );
 		$warnings         = get_post_meta( $post->ID, 'adstxt_warnings', true );
 		$revisions_link   = $last_revision_id ? admin_url( 'revision.php?adstxt=1&revision=' . $last_revision_id ) : false;
-
 	} else {
 
 		// Create an initial post so the second save creates a comparable revision.
@@ -451,7 +456,7 @@ function settings_screen( $post_id, $strings, $args ) {
 /**
  * Take an error array and output it as a message.
  *
- * @param  array $error {
+ * @param  array<string, int|string> $error {
  *     Array of error message components.
  *
  *     @type int    $line    Line number of the error.
@@ -485,7 +490,7 @@ function display_formatted_error( $error ) {
 /**
  * Get all non-generic error messages, translated and with placeholders intact.
  *
- * @return array Associative array of error messages.
+ * @return array<string, string> Associative array of error messages.
  */
 function get_error_messages() {
 	$messages = array(
@@ -542,12 +547,12 @@ add_action( 'admin_notices', __NAMESPACE__ . '\admin_notices' );
  * @return boolean
  */
 function clean_orphaned_posts( $option, $post_type ) {
-	$args = [
+	$args = array(
 		'fields'    => 'ids', // Only get post IDs.
 		'post_type' => $post_type,
-	];
+	);
 
-	$ads_posts = get_posts( $args );
+	$ads_posts = get_posts( $args ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_posts -- VIP caching rule; the cleanup must see every post of the type, unfiltered.
 
 	// Remove the active post ID from the array.
 	$ads_posts = array_filter(
@@ -574,7 +579,7 @@ function clean_orphaned_posts( $option, $post_type ) {
  * @return void
  */
 function adstxts_check_for_existing_file() {
-	current_user_can( ADS_TXT_MANAGE_CAPABILITY ) || die;
+	current_user_can( ADS_TXT_MANAGE_CAPABILITY ) || die; // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- ADS_TXT_MANAGE_CAPABILITY (edit_ads_txt).
 	check_admin_referer( 'adstxt_save' );
 
 	$home_url_parsed = wp_parse_url( home_url() );
@@ -597,16 +602,13 @@ function adstxts_check_for_existing_file() {
 			$file_exist = 'https://wordpress.org/plugins/ads-txt/' !== $generator;
 		}
 
-		// Return the response
+		// Return the response.
 		wp_send_json(
-			[
+			array(
 				'success'    => true,
 				'file_exist' => $file_exist,
-			]
+			)
 		);
-
-		// Make sure to exit
-		wp_die();
 	}
 }
 
