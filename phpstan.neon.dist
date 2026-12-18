@@ -15,7 +15,7 @@ parameters:
 		# Configuration
 		level: 6
 		phpVersion:
-			min: 70400
+			min: 80200
 			max: 80500
 		tmpDir: tests/_output/phpstan
 		bootstrapFiles:
@@ -23,9 +23,6 @@ parameters:
 		paths:
 				- ads-txt.php
 				- inc/
-		# WordPress polyfills str_starts_with() on PHP 7.4 (wp-includes/compat.php).
-		scanFiles:
-				- vendor/phpstan/php-8-stubs/stubs/ext/standard/str_starts_with.php
 		excludePaths:
 			analyse:
 				- tests/

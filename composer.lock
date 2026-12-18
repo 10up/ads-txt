@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3bcb23ded85f032b20fbec1bc0f7a370",
+    "content-hash": "950329531cf5a6257942006a24648925",
     "packages": [],
     "packages-dev": [
         {
@@ -965,38 +965,6 @@
                 "source": "https://github.com/phpstan/extension-installer/tree/1.4.4"
             },
             "time": "2026-12-03T16:55:02+00:00"
-        },
-        {
-            "name": "phpstan/php-8-stubs",
-            "version": "0.4.49",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/phpstan/php-8-stubs.git",
-                "reference": "d6bffbcc3afad4eb789240915e3690eefcc3e279"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/php-8-stubs/zipball/d6bffbcc3afad4eb789240915e3690eefcc3e279",
-                "reference": "d6bffbcc3afad4eb789240915e3690eefcc3e279",
-                "shasum": ""
-            },
-            "type": "library",
-            "autoload": {
-                "classmap": [
-                    "Php8StubsMap.php"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT",
-                "PHP-3.01"
-            ],
-            "description": "PHP stubs extracted from php-src",
-            "support": {
-                "issues": "https://github.com/phpstan/php-8-stubs/issues",
-                "source": "https://github.com/phpstan/php-8-stubs/tree/0.4.49"
-            },
-            "time": "2026-12-08T12:54:51+00:00"
         },
         {
             "name": "phpstan/phpstan",
@@ -3029,10 +2997,10 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {
-        "php": ">=7.4"
+        "php": ">=8.2"
     },
     "platform-overrides": {
-        "php": "7.4"
+        "php": "8.2"
     },
     "plugin-api-version": "2.9.0"
 }
