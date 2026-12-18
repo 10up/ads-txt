@@ -18,7 +18,12 @@
     "url": "git+https://github.com/10up/ads-txt.git"
   },
   "scripts": {
+    "lint:js": "wp-scripts lint-js js tests/e2e",
+    "lint:js:fix": "wp-scripts lint-js js tests/e2e --fix",
+    "lint:css": "wp-scripts lint-style 'css/**/*.css'",
+    "lint:css:fix": "wp-scripts lint-style 'css/**/*.css' --fix",
     "wp-env": "wp-env",
+    "wp-env:cli": "wp-env run cli --env-cwd=wp-content/plugins/ads-txt",
     "wp-env:test": "wp-env --config=.wp-env.test.json",
     "test:php": "wp-env --config=.wp-env.test.json run cli --env-cwd=wp-content/plugins/ads-txt vendor/bin/phpunit -c phpunit.xml.dist",
     "test:php:multisite": "wp-env --config=.wp-env.test.json run cli --env-cwd=wp-content/plugins/ads-txt env WP_MULTISITE=1 vendor/bin/phpunit -c phpunit.xml.dist",
@@ -28,7 +33,8 @@
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@wordpress/e2e-test-utils-playwright": "3.3.0",
-    "@wordpress/env": "12.2.0"
+    "@wordpress/env": "12.2.0",
+    "@wordpress/scripts": "38.0.1"
   },
   "engines": {
     "node": ">=26"

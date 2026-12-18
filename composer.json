@@ -17,21 +17,33 @@
             "email": "jake@10up.com"
         },
         {
-          "name": "Adam Silverstein",
-          "email": "adam@10up.com"
+            "name": "Adam Silverstein",
+            "email": "adam@10up.com"
         }
-      ],
+    ],
     "type": "wordpress-plugin",
     "require-dev": {
-        "10up/phpcs-composer": "dev-master",
         "php": ">=7.4",
+        "automattic/vipwpcs": "^3.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+        "phpcompatibility/phpcompatibility-wp": "^3.0.0-alpha3",
         "phpunit/phpunit": "^9.6",
-        "yoast/phpunit-polyfills": "^4.0",
-        "wp-phpunit/wp-phpunit": "^7.1"
+        "wp-coding-standards/wpcs": "^3.4",
+        "wp-phpunit/wp-phpunit": "^7.1",
+        "yoast/phpunit-polyfills": "^4.0"
     },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
     "config": {
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "platform": {
+            "php": "7.4"
         }
+    },
+    "scripts": {
+        "format": "phpcbf --standard=phpcs.xml.dist",
+        "lint": "phpcs --standard=phpcs.xml.dist"
     }
 }
