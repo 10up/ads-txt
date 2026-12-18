@@ -14,63 +14,74 @@ namespace AdsTxt;
  */
 function display_ads_txt() {
 	$request = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : false;
-	if ( '/ads.txt' === $request || str_starts_with( $request, '/ads.txt?' ) ) {
-		$post_id = get_option( ADS_TXT_MANAGER_POST_OPTION );
 
-		// Set custom header for ads-txt
-		header( 'X-Ads-Txt-Generator: https://wordpress.org/plugins/ads-txt/' );
+	$files = array(
+		'/ads.txt'     => array( 'adstxt', ADS_TXT_MANAGER_POST_OPTION, 'ads_txt_content' ),
+		'/app-ads.txt' => array( 'app-adstxt', APP_ADS_TXT_MANAGER_POST_OPTION, 'app_ads_txt_content' ),
+	);
 
-		// Will fall through if no option found, likely to a 404.
-		if ( ! empty( $post_id ) ) {
-			$post = get_post( $post_id );
+	foreach ( $files as $path => $file ) {
+		if ( $path === $request || str_starts_with( $request, $path . '?' ) ) {
+			list( $post_type, $option, $filter ) = $file;
 
-			// Only serve the plugin's own post, and only while it is published.
-			if ( ! $post instanceof \WP_Post || 'adstxt' !== $post->post_type || 'publish' !== $post->post_status ) {
+			// Set custom header for ads-txt
+			header( 'X-Ads-Txt-Generator: https://wordpress.org/plugins/ads-txt/' );
+
+			$content = get_served_content( $post_type, $option, $filter );
+
+			// Will fall through if there is no published file to serve, likely to a 404.
+			if ( null === $content ) {
 				return;
 			}
 
 			header( 'Content-Type: text/plain' );
-			$adstxt = $post->post_content;
+			header( 'X-Content-Type-Options: nosniff' );
 
-			/**
-			 * Filter the ads.txt content.
-			 *
-			 * @since 1.2.0
-			 *
-			 * @param string $adstxt The existing ads.txt content.
-			 */
-			echo esc_html( apply_filters( 'ads_txt_content', $adstxt ) );
-			die();
-		}
-	} elseif ( '/app-ads.txt' === $request || str_starts_with( $request, '/app-ads.txt?' ) ) {
-		$post_id = get_option( APP_ADS_TXT_MANAGER_POST_OPTION );
-
-		// Set custom header for ads-txt
-		header( 'X-Ads-Txt-Generator: https://wordpress.org/plugins/ads-txt/' );
-
-		// Will fall through if no option found, likely to a 404.
-		if ( ! empty( $post_id ) ) {
-			$post = get_post( $post_id );
-
-			// Only serve the plugin's own post, and only while it is published.
-			if ( ! $post instanceof \WP_Post || 'app-adstxt' !== $post->post_type || 'publish' !== $post->post_status ) {
-				return;
-			}
-
-			header( 'Content-Type: text/plain' );
-			$adstxt = $post->post_content;
-
-			/**
-			 * Filter the app-ads.txt content.
-			 *
-			 * @since 1.3.0
-			 *
-			 * @param string $app_adstxt The existing ads.txt content.
-			 */
-			echo esc_html( apply_filters( 'app_ads_txt_content', $adstxt ) );
+			// The file is served as plain text, so the content is output exactly as saved.
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain-text endpoint; HTML escaping would corrupt characters such as & in the file contents.
+			echo $content;
 			die();
 		}
 	}
+}
+
+/**
+ * Get the content to serve for a file type.
+ *
+ * @param string $post_type Post type storing the file.
+ * @param string $option    Option pointing at the stored post.
+ * @param string $filter    Filter to apply to the stored content.
+ * @return string|null The filtered content, or null when there is no published file to serve.
+ */
+function get_served_content( $post_type, $option, $filter ) {
+	$post_id = get_option( $option );
+
+	if ( empty( $post_id ) ) {
+		return null;
+	}
+
+	$post = get_post( $post_id );
+
+	// Only serve the plugin's own post, and only while it is published.
+	if ( ! $post instanceof \WP_Post || $post_type !== $post->post_type || 'publish' !== $post->post_status ) {
+		return null;
+	}
+
+	/**
+	 * Filter the ads.txt content.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param string $adstxt The existing ads.txt content.
+	 */
+	/**
+	 * Filter the app-ads.txt content.
+	 *
+	 * @since 1.3.0
+	 *
+	 * @param string $app_adstxt The existing app-ads.txt content.
+	 */
+	return (string) apply_filters( $filter, $post->post_content );
 }
 add_action( 'init', __NAMESPACE__ . '\display_ads_txt' );
 
