@@ -114,9 +114,9 @@ register_deactivation_hook( __FILE__, __NAMESPACE__ . '\remove_capabilities' );
 /**
  * Add a query var to detect when ads.txt has been saved.
  *
- * @param array $qvars Array of query vars.
+ * @param string[] $qvars Array of query vars.
  *
- * @return array Array of query vars.
+ * @return string[] Array of query vars.
  */
 function add_query_vars( $qvars ) {
 	$qvars[] = 'ads_txt_saved';

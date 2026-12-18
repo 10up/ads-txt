@@ -102,8 +102,8 @@ add_filter( 'get_edit_post_link', __NAMESPACE__ . '\ads_txt_adjust_revisions_ret
  *
  * @since 1.9.0
  *
- * @param array $revisions_data The bootstrapped data for the revisions screen.
- * @return array Modified bootstrapped data for the revisions screen.
+ * @param array<string, mixed> $revisions_data The bootstrapped data for the revisions screen.
+ * @return array<string, mixed> Modified bootstrapped data for the revisions screen.
  */
 function adstxt_revisions_restore( $revisions_data ) {
 	if ( isset( $_REQUEST['adstxt'] ) ) { // @codingStandardsIgnoreLine Nonce not required.
@@ -121,6 +121,8 @@ add_filter( 'wp_prepare_revision_for_js', __NAMESPACE__ . '\adstxt_revisions_res
 /**
  * Hide the revisions title with CSS, since WordPress always shows the title
  * field even if unchanged, and the title is not relevant for ads.txt.
+ *
+ * @return void
  */
 function admin_header_revisions_styles() {
 	$current_screen = get_current_screen();
@@ -173,8 +175,8 @@ add_action( 'admin_menu', __NAMESPACE__ . '\admin_menu' );
 /**
  * Add custom action links to the plugin list entry.
  *
- * @param array $links Existing plugin action links.
- * @return array Modified plugin action links.
+ * @param string[] $links Existing plugin action links.
+ * @return string[] Modified plugin action links.
  */
 function plugin_action_links( $links ) {
 	$custom_links = array();
@@ -252,9 +254,9 @@ function app_adstxt_settings_screen() {
 /**
  * Output the settings screen for both files.
  *
- * @param int   $post_id Post ID associated with the file.
- * @param array $strings Translated strings that mention the specific file name.
- * @param array $args    Array of other necessary information to appropriately name items.
+ * @param int                   $post_id Post ID associated with the file.
+ * @param array<string, string> $strings Translated strings that mention the specific file name.
+ * @param array<string, mixed>  $args    Array of other necessary information to appropriately name items.
  *
  * @return void
  */
@@ -450,7 +452,7 @@ function settings_screen( $post_id, $strings, $args ) {
 /**
  * Take an error array and output it as a message.
  *
- * @param  array $error {
+ * @param  array<string, int|string> $error {
  *     Array of error message components.
  *
  *     @type int    $line    Line number of the error.
@@ -484,7 +486,7 @@ function display_formatted_error( $error ) {
 /**
  * Get all non-generic error messages, translated and with placeholders intact.
  *
- * @return array Associative array of error messages.
+ * @return array<string, string> Associative array of error messages.
  */
 function get_error_messages() {
 	$messages = array(
@@ -603,9 +605,6 @@ function adstxts_check_for_existing_file() {
 				'file_exist' => $file_exist,
 			)
 		);
-
-		// Make sure to exit.
-		wp_die();
 	}
 }
 

@@ -18,7 +18,7 @@ namespace Adstxt;
 function save() {
 	check_admin_referer( 'adstxt_save' );
 	$_post      = stripslashes_deep( $_POST );
-	$doing_ajax = defined( 'DOING_AJAX' ) && DOING_AJAX;
+	$doing_ajax = wp_doing_ajax();
 
 	$type   = ( isset( $_post['adstxt_type'] ) && 'app-adstxt' === $_post['adstxt_type'] ) ? 'app-adstxt' : 'adstxt';
 	$option = 'app-adstxt' === $type ? APP_ADS_TXT_MANAGER_POST_OPTION : ADS_TXT_MANAGER_POST_OPTION;
@@ -124,11 +124,11 @@ add_action( 'wp_ajax_app-adstxt-save', __NAMESPACE__ . '\save' );
 /**
  * Validate a single line.
  *
- * @param string $line                         The line to validate.
- * @param string $line_number                  The line number being evaluated.
- * @param string $has_only_placeholder_records Flag for presence of placeholder record.
+ * @param string    $line                         The line to validate.
+ * @param int       $line_number                  The line number being evaluated.
+ * @param bool|null $has_only_placeholder_records Flag for presence of placeholder record.
  *
- * @return array {
+ * @return array<string, mixed> {
  *     @type string $sanitized Sanitized version of the original line.
  *     @type array  $errors    Array of errors associated with the line.
  * }
