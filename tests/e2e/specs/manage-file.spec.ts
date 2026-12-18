@@ -28,7 +28,8 @@ const files = [
 const invalidRecord = 'test incorrect record';
 const validRecord = 'example.com, pub-00000000000, DIRECT, f08c47fec0942fa0';
 const otherValidRecord = 'example.org, pub-11111111111, RESELLER';
-const placeholderRecord = 'placeholder.example.com, placeholder, DIRECT, placeholder';
+const placeholderRecord =
+	'placeholder.example.com, placeholder, DIRECT, placeholder';
 const noSellersWarning =
 	'Your ads.txt indicates no authorized advertising sellers.';
 
@@ -123,9 +124,9 @@ for ( const file of files ) {
 
 		test( 'serves a saved valid record', async ( { page, request } ) => {
 			await save( page, validRecord );
-			await expect( page.locator( '.adstxt-notice-save-error' ) ).toHaveCount(
-				0
-			);
+			await expect(
+				page.locator( '.adstxt-notice-save-error' )
+			).toHaveCount( 0 );
 
 			for ( const url of [
 				file.path,
@@ -162,11 +163,14 @@ for ( const file of files ) {
 			const revisions = JSON.parse( match![ 1 ] ).revisionData.filter(
 				( revision ) => ! revision.autosave
 			);
-			const current = revisions.findIndex( ( revision ) => revision.current );
-			const previous = revisions[ current - 1 ];
-			expect( previous?.restoreUrl, 'previous revision restore URL' ).toEqual(
-				expect.any( String )
+			const current = revisions.findIndex(
+				( revision ) => revision.current
 			);
+			const previous = revisions[ current - 1 ];
+			expect(
+				previous?.restoreUrl,
+				'previous revision restore URL'
+			).toEqual( expect.any( String ) );
 
 			await page.goto( previous.restoreUrl );
 

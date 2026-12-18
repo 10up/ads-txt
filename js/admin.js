@@ -1,32 +1,40 @@
-( function( $, _ ) {
-	var submit               = $( document.getElementById( 'submit' ) ),
-		notificationArea     = $( document.getElementById( 'adstxt-notification-area' ) ),
+( function ( $, _ ) {
+	const submit = $( document.getElementById( 'submit' ) ),
+		notificationArea = $(
+			document.getElementById( 'adstxt-notification-area' )
+		),
 		notificationTemplate = wp.template( 'adstext-notice' ),
-		editor               = wp.CodeMirror.fromTextArea( document.getElementById( 'adstxt_content' ), {
-			lineNumbers: true,
-			mode: 'shell'
-		} );
+		editor = wp.CodeMirror.fromTextArea(
+			document.getElementById( 'adstxt_content' ),
+			{
+				lineNumbers: true,
+				mode: 'shell',
+			}
+		);
 
 	function checkForAdsFile( e ) {
-		var spinner = $( '.existing-adstxt .spinner' );
+		const spinner = $( '.existing-adstxt .spinner' );
 
 		if ( false !== e ) {
 			spinner.addClass( 'is-active' );
 			e.preventDefault();
 		}
 
-		var adstxt_type = $('input[name=adstxt_type]').val();
-		var wpnonce = $('input[name=_wpnonce]').val();
+		const adstxt_type = $( 'input[name=adstxt_type]' ).val();
+		const wpnonce = $( 'input[name=_wpnonce]' ).val();
 
-		$.get({
+		$.get( {
 			url: window.ajaxurl,
 			type: 'POST',
 			data: {
 				action: 'adstxts_check_for_existing_file',
-				adstxt_type: (adstxt_type === "" || adstxt_type === undefined) ? null : adstxt_type,
+				adstxt_type:
+					adstxt_type === '' || adstxt_type === undefined
+						? null
+						: adstxt_type,
 				_wpnonce: wpnonce,
 			},
-			success: function(response) {
+			success( response ) {
 				spinner.removeClass( 'is-active' );
 				if ( ! response.file_exist ) {
 					// Ads.txt not found
@@ -34,8 +42,8 @@
 				} else {
 					$( '.existing-adstxt' ).show();
 				}
-			}
-		});
+			},
+		} );
 	}
 
 	// Call our check when we first load the page
@@ -43,14 +51,14 @@
 
 	$( '.ads-txt-rerun-check' ).on( 'click', checkForAdsFile );
 
-	submit.on( 'click', function( e ){
+	submit.on( 'click', function ( e ) {
 		e.preventDefault();
 
-		var	textarea    = $( document.getElementById( 'adstxt_content' ) ),
-			notices     = $( '.adstxt-notice' ),
+		let textarea = $( document.getElementById( 'adstxt_content' ) ),
+			notices = $( '.adstxt-notice' ),
 			submit_wrap = $( 'p.submit' ),
 			saveSuccess = false,
-			spinner     = submit_wrap.find( '.spinner' );
+			spinner = submit_wrap.find( '.spinner' );
 
 		submit.attr( 'disabled', 'disabled' );
 		spinner.addClass( 'is-active' );
@@ -62,13 +70,13 @@
 		// Copy the code mirror contents into form for submission.
 		textarea.val( editor.getValue() );
 
-		$.ajax({
+		$.ajax( {
 			type: 'POST',
 			dataType: 'json',
 			url: ajaxurl,
 			data: $( '.adstxt-settings-form' ).serialize(),
-			success: function( r ) {
-				var templateData = {};
+			success( r ) {
+				const templateData = {};
 
 				spinner.removeClass( 'is-active' );
 
@@ -80,29 +88,30 @@
 					saveSuccess = true;
 				} else {
 					templateData.errors = {
-						'error_message': adstxt.unknown_error
-					}
+						error_message: adstxt.unknown_error,
+					};
 				}
 
 				if ( 'undefined' !== typeof r.errors && r.errors.length > 0 ) {
 					templateData.errors = {
-						'error_message': adstxt.error_message,
-						'errors':        r.errors
-					}
+						error_message: adstxt.error_message,
+						errors: r.errors,
+					};
 				}
 
 				// Refresh after a successful save, otherwise show the error message.
 				if ( saveSuccess ) {
 					document.location = document.location + '&ads_txt_saved=1';
 				} else {
-					notificationArea.html( notificationTemplate( templateData ) ).show();
+					notificationArea
+						.html( notificationTemplate( templateData ) )
+						.show();
 				}
+			},
+		} );
+	} );
 
-			}
-		})
-	});
-
-	$( '.wrap' ).on( 'click', '#adstxt-ays-checkbox', function( e ) {
+	$( '.wrap' ).on( 'click', '#adstxt-ays-checkbox', function ( e ) {
 		if ( true === $( this ).prop( 'checked' ) ) {
 			submit.removeAttr( 'disabled' );
 		} else {
@@ -110,9 +119,8 @@
 		}
 	} );
 
-	editor.on( 'change', function() {
+	editor.on( 'change', function () {
 		$( '.adstxt-ays' ).remove();
 		submit.removeAttr( 'disabled' );
 	} );
-
 } )( jQuery, _ );

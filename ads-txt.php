@@ -47,7 +47,7 @@ function adstxt_site_meets_php_requirements() {
 if ( ! adstxt_site_meets_php_requirements() ) {
 	add_action(
 		'admin_notices',
-		function() {
+		function () {
 			?>
 			<div class="notice notice-error">
 				<p>

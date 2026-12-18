@@ -143,7 +143,6 @@ function admin_header_revisions_styles() {
 		}
 	</style>
 	<?php
-
 }
 add_action( 'admin_head', __NAMESPACE__ . '\admin_header_revisions_styles' );
 
@@ -279,7 +278,6 @@ function settings_screen( $post_id, $strings, $args ) {
 		$errors           = get_post_meta( $post->ID, 'adstxt_errors', true );
 		$warnings         = get_post_meta( $post->ID, 'adstxt_warnings', true );
 		$revisions_link   = $last_revision_id ? admin_url( 'revision.php?adstxt=1&revision=' . $last_revision_id ) : false;
-
 	} else {
 
 		// Create an initial post so the second save creates a comparable revision.
@@ -543,10 +541,10 @@ add_action( 'admin_notices', __NAMESPACE__ . '\admin_notices' );
  * @return boolean
  */
 function clean_orphaned_posts( $option, $post_type ) {
-	$args = [
+	$args = array(
 		'fields'    => 'ids', // Only get post IDs.
 		'post_type' => $post_type,
-	];
+	);
 
 	$ads_posts = get_posts( $args );
 
@@ -600,10 +598,10 @@ function adstxts_check_for_existing_file() {
 
 		// Return the response
 		wp_send_json(
-			[
+			array(
 				'success'    => true,
 				'file_exist' => $file_exist,
-			]
+			)
 		);
 
 		// Make sure to exit
